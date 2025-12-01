@@ -1,0 +1,76 @@
+{
+	"info": {
+		"_postman_id": "4b347ac5-2e3b-4639-a7a8-4e17bf2bc2c0",
+		"name": "Adithya-S_24BCT003_UserLogin",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50237499",
+		"_collection_link": "https://aadhii-yz-3884280.postman.co/workspace/Adithya's-Workspace~3248455f-191e-47fa-86aa-5e944a5121f1/collection/50237499-4b347ac5-2e3b-4639-a7a8-4e17bf2bc2c0?action=share&source=collection_link&creator=50237499"
+	},
+	"item": [
+		{
+			"name": "AuthUser",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\" : \"admin\",\n    \"password\" : \"password123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/auth",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password123",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "https://restful-booker.herokuapp.com/booking/24",
+					"protocol": "https",
+					"host": [
+						"restful-booker",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"booking",
+						"24"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
