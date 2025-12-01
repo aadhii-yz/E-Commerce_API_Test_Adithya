@@ -1,0 +1,577 @@
+{
+	"info": {
+		"_postman_id": "6b593e4a-bf45-41b1-9162-1d9daae51b3d",
+		"name": "Adithya-S_24BCT003_CartOperations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50237499",
+		"_collection_link": "https://aadhii-yz-3884280.postman.co/workspace/Adithya's-Workspace~3248455f-191e-47fa-86aa-5e944a5121f1/collection/50237499-6b593e4a-bf45-41b1-9162-1d9daae51b3d?action=share&source=collection_link&creator=50237499"
+	},
+	"item": [
+		{
+			"name": "PostProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Set: collection variable id for request chaining",
+							"pm.collectionVariables.set(\"id\", pm.response.json().id)",
+							"",
+							"// Test: if status code is 201",
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.expect(pm.response.code).to.eql(201)",
+							"})",
+							"",
+							"// Test: if status text is Created",
+							"pm.test(\"Status text is Created\", function () {",
+							"    pm.response.to.have.status(\"Created\")",
+							"})",
+							"",
+							"// Test: if response body is greater than 0",
+							"pm.test(\"Response body is not empty\", function () {",
+							"    pm.expect(pm.response.text().length).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if proper headers exits",
+							"pm.test(\"check multiple headers\", function() {",
+							"    const data = [\"content-length\", \"content-type\", \"date\"]",
+							"    data.forEach(function (item) {",
+							"        pm.response.to.have.header(item)",
+							"    })",
+							"})",
+							"",
+							"// Test: if Content-Length header is greater than 0",
+							"pm.test(\"Content-Length header is greater than 0\", function () {",
+							"    const contentLength = pm.response.headers.get(\"Content-Length\")",
+							"    pm.expect(Number(contentLength)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if Content-Type header is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\")",
+							"    pm.expect(contentType).to.eql(\"application/json\")",
+							"})",
+							"",
+							"// Test: if response body has all expected fields",
+							"pm.test(\"Response body has expected fields\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data).to.have.property(\"id\")",
+							"    pm.expect(data).to.have.property(\"productName\")",
+							"    pm.expect(data).to.have.property(\"prodcutCount\")",
+							"})",
+							"",
+							"// Test: if response body fields have valid DataTypes",
+							"pm.test(\"Response body fields have valid DataTypes\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data.id).to.be.a('string')",
+							"    pm.expect(data.productName).to.be.a('string')",
+							"    pm.expect(data.prodcutCount).to.be.a('number')",
+							"})",
+							"",
+							"// Test: if response body fields have valid values",
+							"pm.test(\"Response body fields have valid values\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(Number(data.id)).to.be.above(0)",
+							"    pm.expect(String(data.productName)).to.not.eql(\"\")",
+							"    pm.expect(Number(data.prodcutCount)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if response body matches request body",
+							"pm.test(\"Response body matches request body\", function () {",
+							"    const req = JSON.parse(pm.request.body.raw)",
+							"    const res = pm.response.json()",
+							"",
+							"    pm.expect(res.productName).to.eql(req.productName)",
+							"    pm.expect(res.prodcutCount).to.eql(req.prodcutCount)",
+							"})",
+							"",
+							"// Test: if response time is below 3 seconds",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productName\": \"{{$randomProductName}}\",\n    \"prodcutCount\": {{$randomInt}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/{{resource}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"{{resource}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetAllProducts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: if status code is 201",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.expect(pm.response.code).to.eql(200)",
+							"})",
+							"",
+							"// Test: if status text is OK",
+							"pm.test(\"Status text is OK\", function () {",
+							"    pm.response.to.have.status(\"OK\")",
+							"})",
+							"",
+							"// Test: if response body is greater than 0",
+							"pm.test(\"Response body is not empty\", function () {",
+							"    pm.expect(pm.response.text().length).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if proper headers exits",
+							"pm.test(\"check multiple headers\", function() {",
+							"    const data = [\"content-length\", \"content-type\", \"date\"]",
+							"    data.forEach(function (item) {",
+							"        pm.response.to.have.header(item)",
+							"    })",
+							"})",
+							"",
+							"// Test: if Content-Length header is greater than 0",
+							"pm.test(\"Content-Length header is greater than 0\", function () {",
+							"    const contentLength = pm.response.headers.get(\"Content-Length\")",
+							"    pm.expect(Number(contentLength)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if Content-Type header is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\")",
+							"    pm.expect(contentType).to.eql(\"application/json\")",
+							"})",
+							"",
+							"// Test: if response body has all expected fields",
+							"pm.test(\"Response body has expected fields\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    data.forEach((entry) => {",
+							"        pm.expect(entry).to.have.property(\"id\")",
+							"        pm.expect(entry).to.have.property(\"productName\")",
+							"        pm.expect(entry).to.have.property(\"prodcutCount\")",
+							"    })",
+							"})",
+							"",
+							"// Test: if response body fields have valid DataTypes",
+							"pm.test(\"Response body fields have valid DataTypes\", function () {",
+							"    const data = pm.response.json()",
+							"    pm.expect(data).to.be.a('array')",
+							"",
+							"    data.forEach((entry) => {",
+							"        pm.expect(entry.id).to.be.a('string')",
+							"        pm.expect(entry.productName).to.be.a('string')",
+							"        pm.expect(entry.prodcutCount).to.be.a('number')",
+							"    })  ",
+							"})",
+							"",
+							"// Test: if response body fields have valid values",
+							"pm.test(\"Response body fields have valid values\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    data.forEach((entry) => {",
+							"        pm.expect(Number(entry.id)).to.be.above(0)",
+							"        pm.expect(String(entry.productName)).to.not.eql(\"\")",
+							"        pm.expect(Number(entry.prodcutCount)).to.be.above(0)",
+							"    })",
+							"})",
+							"",
+							"// Test: if response time is below 3 seconds",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/{{resource}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"{{resource}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetById",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: if status code is 201",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.expect(pm.response.code).to.eql(200)",
+							"})",
+							"",
+							"// Test: if status text is OK",
+							"pm.test(\"Status text is OK\", function () {",
+							"    pm.response.to.have.status(\"OK\")",
+							"})",
+							"",
+							"// Test: if response body is greater than 0",
+							"pm.test(\"Response body is not empty\", function () {",
+							"    pm.expect(pm.response.text().length).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if proper headers exits",
+							"pm.test(\"check multiple headers\", function() {",
+							"    const data = [\"content-length\", \"content-type\", \"date\"]",
+							"    data.forEach(function (item) {",
+							"        pm.response.to.have.header(item)",
+							"    })",
+							"})",
+							"",
+							"// Test: if Content-Length header is greater than 0",
+							"pm.test(\"Content-Length header is greater than 0\", function () {",
+							"    const contentLength = pm.response.headers.get(\"Content-Length\")",
+							"    pm.expect(Number(contentLength)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if Content-Type header is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\")",
+							"    pm.expect(contentType).to.eql(\"application/json\")",
+							"})",
+							"",
+							"// Test: if response body has all expected fields",
+							"pm.test(\"Response body has expected fields\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data).to.have.property(\"id\")",
+							"    pm.expect(data).to.have.property(\"productName\")",
+							"    pm.expect(data).to.have.property(\"prodcutCount\")",
+							"})",
+							"",
+							"// Test: if response body fields have valid DataTypes",
+							"pm.test(\"Response body fields have valid DataTypes\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data.id).to.be.a('string')",
+							"    pm.expect(data.productName).to.be.a('string')",
+							"    pm.expect(data.prodcutCount).to.be.a('number')",
+							"})",
+							"",
+							"// Test: if response body fields have valid values",
+							"pm.test(\"Response body fields have valid values\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(Number(data.id)).to.be.above(0)",
+							"    pm.expect(String(data.productName)).to.not.eql(\"\")",
+							"    pm.expect(Number(data.prodcutCount)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if response time is below 3 seconds",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/{{resource}}/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"{{resource}}",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PutProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: if status code is 201",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.expect(pm.response.code).to.eql(200)",
+							"})",
+							"",
+							"// Test: if status text is OK",
+							"pm.test(\"Status text is OK\", function () {",
+							"    pm.response.to.have.status(\"OK\")",
+							"})",
+							"",
+							"// Test: if response body is greater than 0",
+							"pm.test(\"Response body is not empty\", function () {",
+							"    pm.expect(pm.response.text().length).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if proper headers exits",
+							"pm.test(\"check multiple headers\", function() {",
+							"    const data = [\"content-length\", \"content-type\", \"date\"]",
+							"    data.forEach(function (item) {",
+							"        pm.response.to.have.header(item)",
+							"    })",
+							"})",
+							"",
+							"// Test: if Content-Length header is greater than 0",
+							"pm.test(\"Content-Length header is greater than 0\", function () {",
+							"    const contentLength = pm.response.headers.get(\"Content-Length\")",
+							"    pm.expect(Number(contentLength)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if Content-Type header is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\")",
+							"    pm.expect(contentType).to.eql(\"application/json\")",
+							"})",
+							"",
+							"// Test: if response body has all expected fields",
+							"pm.test(\"Response body has expected fields\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data).to.have.property(\"id\")",
+							"    pm.expect(data).to.have.property(\"productName\")",
+							"    pm.expect(data).to.have.property(\"prodcutCount\")",
+							"})",
+							"",
+							"// Test: if response body fields have valid DataTypes",
+							"pm.test(\"Response body fields have valid DataTypes\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data.id).to.be.a('string')",
+							"    pm.expect(data.productName).to.be.a('string')",
+							"    pm.expect(data.prodcutCount).to.be.a('number')",
+							"})",
+							"",
+							"// Test: if response body fields have valid values",
+							"pm.test(\"Response body fields have valid values\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(Number(data.id)).to.be.above(0)",
+							"    pm.expect(String(data.productName)).to.not.eql(\"\")",
+							"    pm.expect(Number(data.prodcutCount)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if response body matches request body",
+							"pm.test(\"Response body matches request body\", function () {",
+							"    const req = JSON.parse(pm.request.body.raw)",
+							"    const res = pm.response.json()",
+							"",
+							"    pm.expect(res.productName).to.eql(req.productName)",
+							"    pm.expect(res.prodcutCount).to.eql(req.prodcutCount)",
+							"})",
+							"",
+							"// Test: if response time is below 3 seconds",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productName\": \"Gorgeous Silk Mouse\",\n    \"prodcutCount\": {{$randomInt}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/{{resource}}/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"{{resource}}",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteProduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Test: if status code is 201",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.expect(pm.response.code).to.eql(200)",
+							"})",
+							"",
+							"// Test: if status text is OK",
+							"pm.test(\"Status text is OK\", function () {",
+							"    pm.response.to.have.status(\"OK\")",
+							"})",
+							"",
+							"// Test: if response body is greater than 0",
+							"pm.test(\"Response body is not empty\", function () {",
+							"    pm.expect(pm.response.text().length).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if proper headers exits",
+							"pm.test(\"check multiple headers\", function() {",
+							"    const data = [\"content-length\", \"content-type\", \"date\"]",
+							"    data.forEach(function (item) {",
+							"        pm.response.to.have.header(item)",
+							"    })",
+							"})",
+							"",
+							"// Test: if Content-Length header is greater than 0",
+							"pm.test(\"Content-Length header is greater than 0\", function () {",
+							"    const contentLength = pm.response.headers.get(\"Content-Length\")",
+							"    pm.expect(Number(contentLength)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if Content-Type header is application/json",
+							"pm.test(\"Content-Type is application/json\", function () {",
+							"    const contentType = pm.response.headers.get(\"Content-Type\")",
+							"    pm.expect(contentType).to.eql(\"application/json\")",
+							"})",
+							"",
+							"// Test: if response body has all expected fields",
+							"pm.test(\"Response body has expected fields\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data).to.have.property(\"id\")",
+							"    pm.expect(data).to.have.property(\"productName\")",
+							"    pm.expect(data).to.have.property(\"prodcutCount\")",
+							"})",
+							"",
+							"// Test: if response body fields have valid DataTypes",
+							"pm.test(\"Response body fields have valid DataTypes\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(data.id).to.be.a('string')",
+							"    pm.expect(data.productName).to.be.a('string')",
+							"    pm.expect(data.prodcutCount).to.be.a('number')",
+							"})",
+							"",
+							"// Test: if response body fields have valid values",
+							"pm.test(\"Response body fields have valid values\", function () {",
+							"    const data = pm.response.json()",
+							"",
+							"    pm.expect(Number(data.id)).to.be.above(0)",
+							"    pm.expect(String(data.productName)).to.not.eql(\"\")",
+							"    pm.expect(Number(data.prodcutCount)).to.be.above(0)",
+							"})",
+							"",
+							"// Test: if response time is below 3 seconds",
+							"pm.test(\"Response time is less than 3000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productName\": \"Gorgeous Silk Mouse\",\n    \"prodcutCount\": {{$randomInt}}\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/{{resource}}/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"{{resource}}",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "https://6921864f512fb4140be07972.mockapi.io/v1"
+		},
+		{
+			"key": "resource",
+			"value": "carts"
+		},
+		{
+			"key": "id",
+			"value": "59"
+		}
+	]
+}
